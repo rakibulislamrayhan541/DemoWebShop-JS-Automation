@@ -1,0 +1,225 @@
+{
+  "info": {
+    "_postman_id": "0acab3e7-390a-47f3-84d9-ec2996ddfa80",
+    "name": "DemoWebShop-API-HTTP-Tests",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59570013"
+  },
+  "item": [
+    {
+      "name": "01_Homepage_Load_Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Response time is less than 2000ms\", function () {",
+              "    pm.expect(pm.response.responseTime).to.be.below(2000);",
+              "});",
+              "pm.test(\"Page title is Demo Web Shop\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"Demo Web Shop\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "02_Product_Search_Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Search returns 200 OK\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Search results contain book\", function () {",
+              "    pm.expect(pm.response.text().toLowerCase()).to.include(\"book\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/search?q=book",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "search"
+          ],
+          "query": [
+            {
+              "key": "q",
+              "value": "book"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "03_Invalid_Login_Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "pm.test(\"Rejects malformed/invalid email login\", function () {",
+              "    pm.expect(pm.response.text()).to.include(\"Login was unsuccessful\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            {
+              "key": "Email",
+              "value": "wronguser@test"
+            },
+            {
+              "key": "Password ",
+              "value": "123456"
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "04_NonExistent_Page_404_Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Returns 404 Not Found for invalid URL\", function () {",
+              "    pm.response.to.have.status(404);",
+              "});",
+              "pm.test(\"Displays Page Not Found message\", function () {",
+              "    pm.expect(pm.response.text().toLowerCase()).to.include(\"page not found\");",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/invalid-page-xyz-123",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "invalid-page-xyz-123"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "05_HEAD_Method_Header_Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"HEAD request returns 200 OK with empty body\", function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.text()).to.be.empty;",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "HEAD",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            ""
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "06_Unsupported_DELETE_Method_Check",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Server rejects unsupported DELETE method\", function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([404, 405]);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/login",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "login"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

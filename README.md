@@ -24,3 +24,14 @@ DemoWebShop-JS-Automation/
 │   └── orderTest.js                # End-to-End search-to-order automation test
 ├── .gitignore
 └── package.json
+
+
+## API & HTTP Testing (Postman)
+
+* **Collection:** `api-testing-postman/DemoWebShop-API-HTTP-Tests.postman_collection.json` (6 HTTP requests covering `GET`, `POST`, `HEAD`, and `DELETE`)
+* **Environment:** `api-testing-postman/DemoWebShop_Env.postman_environment.json`
+* **Runner Report Screenshot:** `api-testing-postman/runner-results.png`
+
+### Execution Summary & Key Observation
+* **Test Run Result:** 11 total assertions — **10 passed**, **1 failed** (`06_Unsupported_DELETE_Method_Check`).
+* **Security / HTTP Method Observation:** Sending a `DELETE` request returned HTTP `200 OK` instead of the expected `404 Not Found` or `405 Method Not Allowed`, indicating that unsupported/unexpected HTTP methods are not strictly blocked with `404`/`405` responses.
